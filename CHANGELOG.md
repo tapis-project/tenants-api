@@ -1,6 +1,21 @@
 # Change Log
 All notable changes to this project will be documented in this file.
 
+## 26Q4.0
+### Breaking Changes:
+- Image builds on `tapis/flaskbase:26.4.0` (Python 3.12, tapipy/tapisservice 26.4.0);
+  was flaskbase 1.9.0 (Python 3.8).
+
+### New features:
+- `FLASKBASE_TAG` build arg: `make test FLASKBASE_TAG=latest` builds and tests against a
+  locally built flaskbase (tapipy-tapisservice `make build-flask-local`).
+
+### Bug fixes:
+- From tapisservice 26.4.0: resilient tenant cache (boot retry, failed reloads keep the
+  cached list) and self-healing service tokens.
+- Test image uses pytest 8; pytest 5.1 does not run on Python 3.10+.
+
+
 ## 26Q3
 ### Breaking Changes:
 - None.

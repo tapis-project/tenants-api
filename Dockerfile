@@ -1,5 +1,7 @@
 # image: tapis/tenants-api
-FROM tapis/flaskbase:1.9.0
+# FLASKBASE_TAG=latest: a locally built flaskbase (tapipy-tapisservice: make build-flask-local)
+ARG FLASKBASE_TAG=26.4.0
+FROM tapis/flaskbase:${FLASKBASE_TAG}
 
 ADD requirements.txt /home/tapis/requirements.txt
 RUN pip install -r /home/tapis/requirements.txt
